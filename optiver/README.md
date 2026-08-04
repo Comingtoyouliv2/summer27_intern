@@ -3,11 +3,12 @@
 조사 기준일: 2026-08-03 (KST)
 
 - [2027 OA 조사 노트](./oa_research_2027.md): 전형 형식, 실제 응시 후기, 확인된 문제, 과거 문제와 준비 방향
-- [문제 1 — Balloon Stability Tracker](./problems/01_balloon_stability_tracker.md): 2027 시즌 실제 출제 확인 문제의 재구성 요약
-- [C++ Starter Code](./problems/starter.cpp): `TODO 1~8`과 공개 테스트가 포함된 C++20 시작 코드
-- [단계별 힌트](./problems/balloon_stability_tracker_hints.md): 막혔을 때 위에서부터 하나씩 확인
-- [문제 2 — 과거·유사 문제 패턴](./problems/02_historical_and_related_patterns.md): Truck Positions, Lion Exhibition 및 최근 문제은행 항목
-- [문제 3 — Market Maker Game](./problems/03_market_maker_game.md): 공개 후기의 market-making LLD/OOD 형식을 바탕으로 한 재구성 연습 문제
-- [Market Maker 완성 코드](./problems/marketmakersolution.cpp): 모든 TODO를 구현하고 공개 테스트를 통과한 참고용 코드
+
+문제는 `problems/` 밑에 문제별 폴더로 정리되어 있다. 각 폴더의 `README.md`가 문제 설명, `starter.cpp`가 `TODO`와 공개 테스트를 포함한 C++20 코드다.
+
+- [문제 1 — Balloon Stability Tracker](./problems/01_balloon_stability_tracker/): 2027 시즌 실제 출제 확인 문제의 재구성. [`starter.cpp`](./problems/01_balloon_stability_tracker/starter.cpp) (`TODO 1~8`), 막혔을 때만 볼 [`hints.md`](./problems/01_balloon_stability_tracker/hints.md) 포함
+- [과거·유사 문제 패턴](./problems/02_historical_and_related_patterns.md): Truck Positions, Lion Exhibition 및 최근 문제은행 항목 (단일 문제가 아닌 참고 자료)
+- [문제 3 — Market Maker Game](./problems/03_market_maker_game/): 공개 후기의 market-making LLD/OOD 형식을 바탕으로 한 재구성. [`starter.cpp`](./problems/03_market_maker_game/starter.cpp)는 구현 완료 상태로 공개 테스트 18개를 통과하며, [`description_only.md`](./problems/03_market_maker_game/description_only.md)는 시그니처 없이 처음부터 설계하는 버전
+- [문제 4 — Event-Driven CPU Overheat Controller](./problems/04_cpu_overheat_controller/): 시그니처 없이 설계까지 직접 하는 상위 난이도 문제. starter 코드 없음
 
 가장 중요한 결론: 2027 미국 SWE Intern OA는 현재 공개된 초대 메일과 응시 후기를 기준으로 **90분짜리 LLD/OOD 구현 1문제 + 짧은 Zap-N 게임**이다. 일반적인 LeetCode 2문제 형식으로 준비하면 어긋날 가능성이 크다.

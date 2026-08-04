@@ -217,5 +217,5 @@ midPrice=100
 - 가격 비교에서 부동소수점 오차를 어떻게 다룰지
 - 테스트 코드 구조
 
-완성 후에는 기존 [`marketmakerstarter.cpp`](./marketmakerstarter.cpp)와 비교해도 되지만, 처음 구현할 때는 이 description만 보고 작성하는 것을 권장한다.
+완성 후에는 기존 [`starter.cpp`](./starter.cpp)와 비교해도 되지만, 처음 구현할 때는 이 description만 보고 작성하는 것을 권장한다.
 

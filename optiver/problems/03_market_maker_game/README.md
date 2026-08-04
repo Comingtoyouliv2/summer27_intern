@@ -54,11 +54,11 @@ Rules:
 - A failed operation must not modify game state.
 - `tick` processes every pending quote once, then clears all pending quotes.
 
-The public tests in `marketmakerstarter.cpp` are examples only. Hidden tests may exercise duplicate players, missing quotes, insufficient cash or inventory, crossed quotes, invalid values, and leaderboard ties.
+The public tests in `starter.cpp` are examples only. Hidden tests may exercise duplicate players, missing quotes, insufficient cash or inventory, crossed quotes, invalid values, and leaderboard ties.
 
 Compile with:
 
 ```bash
-clang++ -std=c++20 -O2 -Wall -Wextra -pedantic marketmakerstarter.cpp -o market_maker_test
+clang++ -std=c++20 -O2 -Wall -Wextra -pedantic starter.cpp -o market_maker_test
 ./market_maker_test
 ```

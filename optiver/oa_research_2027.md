@@ -56,7 +56,7 @@
 
 - [공개된 문제 설명/연습 페이지 — PracHub](https://prachub.com/coding-questions/design-a-balloon-stability-tracker)
 - [실제 2027 응시자의 동일 문제 확인 댓글이 포함된 스레드](https://www.reddit.com/r/csMajors/comments/1uo9ai8/optiver_oa_for_27_swe_internship/)
-- 자세한 재구성은 [문제 노트](./problems/01_balloon_stability_tracker.md) 참고.
+- 자세한 재구성은 [문제 노트](./problems/01_balloon_stability_tracker/README.md) 참고.
 
 ### 2. “Researchers” 관련 클래스 설계 문제 — 신뢰도 중간, 세부 미공개
 

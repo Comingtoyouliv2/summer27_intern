@@ -1,7 +1,7 @@
 # Balloon Stability Tracker — 90분 OA 연습
 
 구현 파일: [`starter.cpp`](./starter.cpp)
-막혔을 때만 확인: [`balloon_stability_tracker_hints.md`](./balloon_stability_tracker_hints.md)
+막혔을 때만 확인: [`hints.md`](./hints.md)
 
 아래 공개된 문제 정보와 2027 응시 후기를 토대로 재구성한 연습 문제다. 실제 OA와 마찬가지로 긴 명세를 상태와 전이로 바꿔 한 클래스를 완성하는 것이 목표다.
 
