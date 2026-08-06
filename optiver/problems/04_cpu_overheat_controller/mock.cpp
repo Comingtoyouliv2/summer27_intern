@@ -44,15 +44,14 @@ public:
         */
 
         for (const CoreId& id : coreIds) {
-            if (!validCoreId(id)) return;
+            if (validCoreId(id)) continue; // if not empty not doing sth 
+            if (cores_.find(id) != cores_.end()) {
+                throw new std::invalid_argument("Duplicated ID found"); 
+            }
             cores_.emplace(id, Core{}); // std::unordered_map<CoreId, Core> cores_;
-            if ()
             cores_[id].temperature = ambientTemperature;
             cores_[id].status = Status::Running;
         }
-
-
-
 
     }
 
