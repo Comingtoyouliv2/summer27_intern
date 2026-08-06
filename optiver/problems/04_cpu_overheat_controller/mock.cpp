@@ -32,9 +32,9 @@ public:
           maxLoad_(maxLoad),
           currentTime_(0.0) {
         // TODO 1:
-        // - coreIds가 유효한지 검증한다.
-        // - 각 core를 ambientTemperature에서 RUNNING으로 생성한다.
-        // - 중복 ID를 처리할 정책을 결정한다.
+        // - Validate that coreIds is valid.
+        // - Create each core at ambientTemperature in the RUNNING state.
+        // - Decide the policy for handling duplicate IDs.
 
         /*
         bool validCoreId(const CoreId& coreId) const {
@@ -59,11 +59,11 @@ public:
                      const CoreId& coreId,
                      double watts) {
         // TODO 2:
-        // 1. timestamp/coreId/watts를 먼저 검증한다.
-        // 2. advanceTo(timestamp)를 호출한다.
-        // 3. requestedLoad를 갱신한다.
-        // 4. shutdown core의 restart 조건을 확인한다.
-        // 5. 실패한 요청은 어떤 상태도 변경하지 않도록 한다.
+        // 1. Validate timestamp/coreId/watts first.
+        // 2. Call advanceTo(timestamp).
+        // 3. Update requestedLoad.
+        // 4. Check the restart condition for shutdown cores.
+        // 5. Make sure a failed request changes no state at all.
         (void)timestamp;
         (void)coreId;
         (void)watts;
@@ -72,10 +72,10 @@ public:
 
     std::vector<CoreId> tick(double timestamp) {
         // TODO 3:
-        // 1. timestamp를 검증한다.
-        // 2. advanceTo(timestamp)를 호출한다.
-        // 3. changedSinceLastTick_을 정렬하여 반환한다.
-        // 4. 반환 후 changed set을 비운다.
+        // 1. Validate the timestamp.
+        // 2. Call advanceTo(timestamp).
+        // 3. Return changedSinceLastTick_ in sorted order.
+        // 4. Clear the changed set after returning.
         (void)timestamp;
         return {};
     }
@@ -102,13 +102,13 @@ private:
 
     bool validTimestamp(double timestamp) const {
         // TODO 4:
-        // finite이고 currentTime_보다 작지 않은지 확인한다.
+        // Check that it is finite and not earlier than currentTime_.
         return std::isfinite(timestamp) &&
                timestamp + kEpsilon >= currentTime_;
     }
 
     bool validLoad(double watts) const {
-        // TODO 5: 문제의 load 범위 정책을 반영한다.
+        // TODO 5: reflect the problem's load-range policy.
         return std::isfinite(watts) &&
                watts >= 0.0 &&
                watts <= maxLoad_;
@@ -119,15 +119,15 @@ private:
     }
 
     double passiveCoolingPerCore() const {
-        // TODO 6: passive cooling을 어떤 core 집합에 분배할지 결정한다.
-        // 현재 문제 가정은 전체 core 수로 균등 분배하는 것이다.
+        // TODO 6: decide which set of cores passive cooling is distributed over.
+        // The current assumption is an even split across the total core count.
         if (cores_.empty()) return 0.0;
         return passiveCooling_ / static_cast<double>(cores_.size());
     }
 
     double temperatureRate(const Core& core) const {
         // TODO 7:
-        // RUNNING core와 SHUTDOWN core의 온도 변화율을 분리한다.
+        // Separate the temperature rate for RUNNING cores and SHUTDOWN cores.
         if (core.status == Status::Shutdown) {
             return -passiveCoolingPerCore();
         }
@@ -139,8 +139,8 @@ private:
 
     std::optional<double> timeToShutdown(const Core& core) const {
         // TODO 8:
-        // 현재 변화율로 shutdown threshold에 도달하는 시간을 계산한다.
-        // 이미 shutdown이거나 rate <= 0이면 optional empty를 반환한다.
+        // Compute the time to reach the shutdown threshold at the current rate.
+        // Return an empty optional if already shut down or if rate <= 0.
         if (core.status == Status::Shutdown) return std::nullopt;
 
         const double rate = temperatureRate(core);
@@ -153,27 +153,27 @@ private:
     }
 
     void advanceTo(double targetTime) {
-        // TODO 9: 이 문제의 핵심 함수.
+        // TODO 9: the core function of this problem.
         //
-        // targetTime까지 다음 event 중 가장 빠른 지점으로 이동한다.
+        // Step to the earliest of the following events, up to targetTime:
         // - targetTime
-        // - running core가 shutdown threshold에 도달하는 시간
+        // - the time a running core reaches the shutdown threshold
         //
-        // 각 구간마다:
-        // 1. 모든 core의 온도를 deltaTime만큼 갱신한다.
-        // 2. ambientTemperature 아래로 내려가지 않게 clamp한다.
-        // 3. 같은 event time에 threshold에 도달한 core를 모두 shutdown한다.
-        // 4. changedSinceLastTick_에 ID를 기록한다.
-        // 5. currentTime_을 갱신하고 남은 시간을 계속 처리한다.
+        // For each interval:
+        // 1. Update every core's temperature by deltaTime.
+        // 2. Clamp so it never drops below ambientTemperature.
+        // 3. Shut down every core that reached the threshold at the same event time.
+        // 4. Record the IDs in changedSinceLastTick_.
+        // 5. Update currentTime_ and keep processing the remaining time.
         //
-        // 시간 경계에서 무한 루프가 생기지 않도록 epsilon과 progress를 점검한다.
+        // Check epsilon and forward progress so time boundaries can't cause an infinite loop.
         (void)targetTime;
     }
 
     void applyRestartIfEligible(Core& core) {
         // TODO 10:
         // SHUTDOWN && requestedLoad > 0 &&
-        // temperature <= restartThreshold_이면 RUNNING으로 전환한다.
+        // Switch back to RUNNING when temperature <= restartThreshold_.
         (void)core;
     }
 

@@ -42,7 +42,7 @@ Choose the exact function names and return types yourself. Your public API must 
 A registered player submits a quote for the next unexecuted round.
 
 - Store `bid`, `ask`, and `size`. - Done
-- If the same player submits again before the round runs, replace the previous pending quote. - 이걸 어떻게 표현??
+- If the same player submits again before the round runs, replace the previous pending quote. - how do I express this??
 - An unknown player causes the operation to fail. - Done
 - Prices and quantity must be finite. - Done
 - `bid >= 0`, `ask >= 0`, and `size > 0` are required. - Done 

@@ -104,12 +104,12 @@ public:
         std::vector<std::pair<double, std::string>> scored; 
         scored.reserve(portfolios_.size());
 
-        //지김 필요한건, playerPnL 계산하고
-        // 내부 안에서 맞는 값에 따라 sort 해줘야 한다. 
+        // What's needed here: compute each player's PnL,
+        // then sort by the right value inside.
         for(const auto& [name, pf] : portfolios_) {
             scored.emplace_back(pf.cash + pf.inventory * markPrice - startingCash_, name);
-            // emplace_back: pair 를 그 지라에서 생성해서 넣는다. 
-            // struct/pair 넣을때 주로 사용
+            // emplace_back: constructs the pair in place instead of copying it in.
+            // Mostly used when inserting a struct/pair.
         }
 
         std::sort(scored.begin(), scored.end(),

@@ -29,12 +29,12 @@ public:
 
         if (!validPriceAndSize(bid) || !validPriceAndSize(ask) || !validPriceAndSize(size)) return false;
 
-        pendingQuote_[name] = Quote{bid, ask, size}; // 이렇게 묶는 방법 알고 있기 
+        pendingQuote_[name] = Quote{bid, ask, size}; // remember this way of bundling values
 
         return true;
     }
 
-    // 체결하는 것을 의미한다. 
+    // This is what actually executes the trades.
     bool runRound(double midPrice) {
         if (!validPriceOnly(midPrice)) return false;
 
@@ -96,7 +96,7 @@ public:
         std::vector<std::pair<Name, double>> scored; 
         scored.reserve(userPortfolio_.size());
 
-        // 점수가 scored 에 name 과 함께 둘어가있다. 
+        // The score goes into `scored` together with the name.
         for(auto& [name, pf] : userPortfolio_) {
             scored.emplace_back(name, playerPnL(name, markPrice));
         }
@@ -131,7 +131,7 @@ private:
     std::vector<double> priceHistory_;
     
     bool isDuplicatedName(const Name& name) {
-        return userPortfolio_.find(name) != userPortfolio_.end(); // 존재해야지 trading 가능 
+        return userPortfolio_.find(name) != userPortfolio_.end(); // must exist to be able to trade
     }
 
     bool isEmptyName(const Name& name) {
@@ -147,7 +147,7 @@ private:
         return std::isfinite(priceOrSize) && priceOrSize > 0;
     }
 
-    // 여기서부터 유저에게 직접 개입해야하는 부분 
+    // From here on is the part that directly touches the user's portfolio.
     static void executeSell(userPortfolio& pf, double price, double size) {
         if (!validPriceOnly(price) || size < 0.0) return;
 

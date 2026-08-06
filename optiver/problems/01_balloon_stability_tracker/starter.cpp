@@ -13,8 +13,8 @@ public:
         : myTeam_(yourBalloonNames.begin(), yourBalloonNames.end()) {}
 
     /*
-        timestamp = 상승 이벤트 발생
-        altitutde: 풍선이 상승할 목표 고도 
+        timestamp = when the ascent event occurs
+        altitude: the target altitude the balloon ascends to
     */
     // Attempts to move the specified balloon to the given 
     // altitude at the given time.
@@ -30,8 +30,8 @@ public:
     // and returns true.
     bool balloonAscended(double timestamp, const std::string& balloonName,
                          double altitude) {
-        // TODO 5: 검증 -> 시간 진행 -> 상태 생성/갱신 -> 새 비행 stability 적용 
-                // -> timestamp commit.
+        // TODO 5: validate -> advance time -> create/update state -> apply
+                // stability for the new flight -> timestamp commit.
         
         if (!validTimestamp(timestamp) || !validAltitude(altitude)) {
             return false;
@@ -57,8 +57,8 @@ public:
 
     bool balloonDescended(double timestamp,
                           const std::string& balloonName) {
-        // TODO 6: 존재하며 airborne인 balloon만 착륙시킨다.
-        // 실패 여부를 전부 확인한 뒤에만 시간을 진행한다.
+        // TODO 6: only land a balloon that exists and is airborne.
+        // Advance time only after checking every failure case.
         
         if (!validTimestamp(timestamp)) {return false;} 
 
@@ -90,8 +90,8 @@ public:
     bool setWindSpeed(double timestamp,
                       double altitude,
                       double windSpeed) {
-        // TODO 7: 시간 진행 -> anchor overwrite
-        // -> 모든 airborne balloon 재평가 -> timestamp commit
+        // TODO 7: advance time -> overwrite the anchor
+        // -> reevaluate every airborne balloon -> timestamp commit
         if (!validAltitude(altitude) || !validTimestamp(timestamp) 
             || !validWindSpeed(windSpeed)) {
                 return false;
@@ -171,8 +171,8 @@ private:
 
     std::unordered_set<std::string> myTeam_;
     std::unordered_map<std::string, BalloonState> balloons_; // 
-    std::unordered_map<double, double> windAnchors_; // 고도별 바람 세기 <altitue, speed> -> 고도에 해당하는 속도를 저장
-    std::optional<double> lastTimestamp_; // if empty !lastTimestamp_ == true 로 간다. 그래서 아무것도 없으면 그냥 넣을 수 있게 !lastTimestamp_ 사용 
+    std::unordered_map<double, double> windAnchors_; // wind strength per altitude <altitude, speed> -> stores the speed at that altitude
+    std::optional<double> lastTimestamp_; // if empty, !lastTimestamp_ == true. So use !lastTimestamp_ to allow any value when nothing has been set yet.
 
     // Returns true if timestamp is finite, non-negative, and not earlier
     // than the timestamp of the most recent successful operation.
@@ -196,12 +196,12 @@ private:
     // This function does not modify any state.
 
     // std::unordered_map<double, double> windAnchors_; 
-    // altitude: 어느 고도에서 풍속을 계산할지 이다. 
+    // altitude: the altitude at which to compute the wind speed.
     double windAt(double altitude) const {
-        // TODO 2: 모든 anchor의 기여를 공식대로 합산한다.
+        // TODO 2: sum every anchor's contribution using the formula.
         double windSpeedSum = 0.0;
 
-        // 순회 하면서 찾아봐야하나? 
+        // Do we have to iterate over all of them to find it?
         for(auto& [currentAltitude, speed] : windAnchors_) {
             double diff = (altitude - currentAltitude) / 100.0;
             windSpeedSum += speed / (1 + (diff * diff));
@@ -218,7 +218,7 @@ private:
     // Ground balloons, stable balloons, and balloons without an active recovery timer are ignored.
     // This function does not update lastTimestamp_.
     void advanceRecovery(double timestamp) {
-        // TODO 3: recovery가 완료된 airborne balloon을 stable로 만든다.
+        // TODO 3: mark airborne balloons that finished recovery as stable.
         for(auto& [name, balloon] : balloons_) {
             if (!balloon.airborne || balloon.stable ||!balloon.safeSince) {
                 continue;
@@ -232,7 +232,7 @@ private:
     }
 
     void reevaluateBalloon(BalloonState& balloon, double timestamp) {
-        // TODO 4-A: wind field 변경 후 기존 상태를 재평가한다.
+        // TODO 4-A: reevaluate the existing state after the wind field changes.
         
         if (!balloon.airborne) {return;} 
 
@@ -247,11 +247,11 @@ private:
     }
 
     void resetFlightStability(BalloonState& balloon, double timestamp) {
-        // TODO 4-B: 상승/고도 변경 직후 stable reset + wind check.
+        // TODO 4-B: right after an ascent/altitude change, reset to stable + wind check.
         /*
-        
+
         */
-        // 풍선이 상승/고도변경?
+        // Did the balloon ascend / change altitude?
 
         if (!balloon.airborne) {return;}
 
